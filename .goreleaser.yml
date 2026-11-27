@@ -1,4 +1,7 @@
 version: 2
+release:
+  replace_existing_artifacts: true
+
 builds:
   - main: cmd/sitekeyword/main.go
     binary: sitekeyword
@@ -20,7 +23,7 @@ builds:
 # archives.replacements - Deprecation notices - GoReleaser https://goreleaser.com/deprecations/?h=replacements#archivesreplacements
 archives:
   - id: main
-    format: zip  # アーカイブ形式を明示的に指定
+    formats: [zip]
     name_template: >-
       {{ .ProjectName }}_{{ .Version }}_
       {{- if eq .Os "darwin" }}macOS
@@ -37,8 +40,7 @@ archives:
 # snapshots - Snapshots - GoReleaser https://goreleaser.com/customization/snapshots/?h=snapshot#snapshots
 # goreleaser build --snapshot --clean
 snapshot:
-  name_template: "{{ .Tag }}-next-{{.ShortCommit}}"
-  version_template: "{{ .Tag }}-next"
+  version_template: "{{ .Tag }}-next-{{.ShortCommit}}"
 changelog:
   sort: asc
   filters:
